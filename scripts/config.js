@@ -30,8 +30,8 @@ BYS.config = {
     frames: [
       { id: 'f1', text: 'Kamu kan suka banget nih...',                                  duration: 2000 },
       { id: 'f2', text: 'Denny Caknan!',                                                duration: 3000, photo: true },
-      { id: 'f3', text: 'Kalau kamu bener-bener tahu tentang Denny Caknan...',          duration: 2500 },
-      { id: 'f4', text: 'Kamu harus bisa jawab pertanyaan-pertanyaan tentang lagu-lagunya!', duration: 2000 },
+      { id: 'f3', text: 'Kalau kamu bener-bener tahu tentang Denny Caknan...',          duration: 3000 },
+      { id: 'f4', text: 'Kamu harus bisa jawab pertanyaan-pertanyaan tentang lagu-lagunya!', duration: 2800 },
       { id: 'f5', text: 'Are you ready?',                                               duration: 1000, big: true }
     ],
     scrollDuration: 900      // lama transisi scroll vertikal antar frame
