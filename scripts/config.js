@@ -40,7 +40,7 @@ BYS.config = {
 
   copy: {
     welcome: {
-      headline: 'Halo, selamat malam sayang!',
+      headline: 'Halo, Selamat Pagi Joyaaa Sayaang!',
       support: 'Sebelum bobo, aku punya sesuatu nih buat kamu.',
       question: 'Penasaran nggak?',
       yes: 'Penasaran!',
