@@ -1,8 +1,3 @@
-/* ==========================================================
-   REWARD MODULE — success ending + reward placeholder.
-   Modul terpisah supaya gampang dikembangkan nanti.
-   Ganti isi renderRewardContent() untuk hadiah asli.
-   ========================================================== */
 window.BYS = window.BYS || {};
 
 BYS.reward = (function () {
@@ -33,45 +28,52 @@ BYS.reward = (function () {
     host.insertAdjacentHTML('beforeend', `<div class="hearts-layer" aria-hidden="true">${out}</div>`);
   }
 
-  /* Isi area hadiah di reward screen. Ganti sesuai kebutuhan nanti. */
-  function renderRewardContent(c) {
-    return `<div class="reward-card">
-      <div class="reward-emoji">🎁</div>
-      <p class="reward-note">${c.note}</p>
-    </div>`;
+  function fill(tpl, vars) {
+    return String(tpl).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  }
+
+  function slotText(c) {
+    const total = BYS.quizData.questions.length;
+    const score = typeof BYS.lastScore === 'number' ? BYS.lastScore : total;
+    const tpl = (score === total && c.rewardSlotPerfect) ? c.rewardSlotPerfect : c.rewardSlot;
+    return fill(tpl, { score, total });
   }
 
   BYS.scenes.register('success', {
     enter(el) {
       const c = BYS.config.copy.success;
+      const hasReward = !!BYS.config.copy.reward;
       el.innerHTML = `
         <div class="stack center">
           <div class="gift-wrap">${BYS.art.gift()}</div>
           <h1 class="headline bounce">${U().words(c.headline, 300)}</h1>
           <p class="support reveal d3">${c.support}</p>
-          <div class="reward-slot reveal d4">${c.rewardSlot}</div>
-          <button class="btn btn-primary btn-medium reveal d5" id="openReward">${c.button}</button>
+          ${c.rewardSlot ? `<div class="reward-slot reveal d4">${slotText(c)}</div>` : ''}
+          ${hasReward && c.button ? `<button class="btn btn-primary btn-medium reveal d5" id="openReward">${c.button}</button>` : ''}
         </div>`;
       confetti(el, 46);
       risingHearts(el, 10);
       BYS.scenes.after(() => el.querySelector('.gift-wrap').classList.add('open'), 700);
-      let used = false;
-      el.querySelector('#openReward').addEventListener('click', () => {
-        if (used) return; used = true;
-        BYS.scenes.go('reward');
-      });
+      const btn = el.querySelector('#openReward');
+      if (btn) {
+        let used = false;
+        btn.addEventListener('click', () => {
+          if (used) return; used = true;
+          BYS.scenes.go('reward');
+        });
+      }
     }
   });
 
   BYS.scenes.register('reward', {
     enter(el) {
-      const c = BYS.config.copy.reward;
+      const c = BYS.config.copy.reward || {};
       el.innerHTML = `
         <div class="stack center">
           <div class="moon-wrap float">${BYS.art.moon()}</div>
-          <h1 class="headline bounce">${U().words(c.headline, 200)}</h1>
-          <p class="support reveal d3">${c.support}</p>
-          ${renderRewardContent(c)}
+          ${c.headline ? `<h1 class="headline bounce">${U().words(c.headline, 200)}</h1>` : ''}
+          ${c.support ? `<p class="support reveal d3">${c.support}</p>` : ''}
+          ${c.note ? `<div class="reward-card"><div class="reward-emoji">🎁</div><p class="reward-note">${c.note}</p></div>` : ''}
         </div>`;
       risingHearts(el, 8);
     }
