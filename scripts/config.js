@@ -10,7 +10,7 @@ BYS.config = {
 
   /* Path asset. Taruh file asli di folder assets/. */
   assets: {
-    dennyPhoto: 'assets/images/denny.jpg',                      // foto asli (belum ada = pakai placeholder)
+    dennyPhoto: 'assets/images/denny-placeholder.jpeg',                      // foto asli (belum ada = pakai placeholder)
     dennyPlaceholder: 'assets/images/denny-placeholder.svg'     // placeholder otomatis
   },
 
