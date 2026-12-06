@@ -11,7 +11,7 @@ BYS.quizData = {
   questions: [
     {
       id: 'q1',
-      prompt: 'Lanjutkan lirik lagu berikut ini...',
+      prompt: 'Lanjutkan lirik lagu berikut inefefei...',
       audio: 'assets/audio/question-01.mp3',
       options: [
         { id: 'A', text: '[Placeholder lirik A]' },
@@ -46,9 +46,9 @@ BYS.quizData = {
       id: 'q4',
       prompt: 'Di video klip Negara Angin, baju apa yang dipakai cowoknya saat bertemu dengan ceweknya?',
       options: [
-        { id: 'A', text: 'Baju tentara Inggris' },
+        { id: 'A', text: 'Baju tentara Pemuda Pancasila' },
         { id: 'B', text: 'Baju tentara Amerika' },
-        { id: 'C', text: 'Baju tentara Pemuda Pancasila' },
+        { id: 'C', text: 'Baju tentara Inggris' },
         { id: 'D', text: 'Baju tentara Majapahit' }
       ],
       correct: 'C'   // ⚠️ SEMENTARA
