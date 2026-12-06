@@ -65,10 +65,16 @@ BYS.config = {
       text: 'Lagi ngitung hasil kamu',
       sub: 'deg-degan nggak nih?'
     },
-    success: {
+  success: {
       headline: 'Yeayyy! Kamu berhasil!',
       support: 'Selamat, kamu berhasil mendapatkan hadiah dari aku!',
+      rewardSlot: '🎁 Area hadiah (segera hadir)',
       button: 'Buka hadiahnya!'
+    },
+    reward: {
+      headline: 'Hadiah kamu lagi disiapkan...',
+      support: 'Ini cuma placeholder dulu ya sayang. Hadiah aslinya nyusul! 💙',
+      note: '(Reward placeholder — ganti di scripts/reward.js)'
     },
     failed: {
       lines: [
