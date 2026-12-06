@@ -11,12 +11,12 @@ BYS.quizData = {
   questions: [
     {
       id: 'q1',
-      prompt: 'Lanjutkan lirik lagu berikut inefefei...',
+      prompt: 'Lanjutkan lirik lagu Denny Caknan ini yaaaah',
       audio: 'assets/audio/question-01.mp3',
       options: [
-        { id: 'A', text: '[Placeholder lirik A]' },
-        { id: 'B', text: '[Placeholder lirik B]' },
-        { id: 'C', text: '[Placeholder lirik C]' }
+        { id: 'A', text: 'bonsai Angin Putri' },
+        { id: 'B', text: 'Bonsai Angin Putih' },
+        { id: 'C', text: 'Bonsai Anting Putri' }
       ],
       correct: 'C'   // ⚠️ SEMENTARA
     },
@@ -33,18 +33,18 @@ BYS.quizData = {
     },
     {
       id: 'q3',
-      prompt: 'Kalau potongan lagu yang ini, lanjutannya apa?',
+      prompt: 'Dari penggalan lirik tadi, kalimat mana yang paling tidak sesuai ?',
       audio: 'assets/audio/question-03.mp3',
       options: [
-        { id: 'A', text: '[Placeholder lirik A]' },
-        { id: 'B', text: '[Placeholder lirik B]' },
-        { id: 'C', text: '[Placeholder lirik C]' }
+        { id: 'A', text: 'Masio isih kadang kelingan' },
+        { id: 'B', text: 'Udan tangise ati saiki wis rodo tenang' },
+        { id: 'C', text: 'Saiki mung cerito loro' }
       ],
       correct: 'B'   // ⚠️ SEMENTARA
     },
     {
       id: 'q4',
-      prompt: 'Di video klip Negara Angin, baju apa yang dipakai cowoknya saat bertemu dengan ceweknya?',
+      prompt: 'Di video klip Negoro Angin, baju apa yang dipakai sang Pria saat bertemu dengan kekasihnya?',
       options: [
         { id: 'A', text: 'Baju tentara Pemuda Pancasila' },
         { id: 'B', text: 'Baju tentara Amerika' },
@@ -55,12 +55,12 @@ BYS.quizData = {
     },
     {
       id: 'q5',
-      prompt: 'Pertanyaan terakhir nih! Bisa lanjutin lirik lagu ini nggak?',
+      prompt: 'Dari penggalan Lirik tadi kira kira bisa jawab ga Judul lagunya sayang ?',
       audio: 'assets/audio/question-05.mp3',
       options: [
-        { id: 'A', text: '[Placeholder lirik A]' },
-        { id: 'B', text: '[Placeholder lirik B]' },
-        { id: 'C', text: '[Placeholder lirik C]' }
+        { id: 'A', text: 'Dumes' },
+        { id: 'B', text: 'Sanes' },
+        { id: 'C', text: 'Sugeng Dalu' }
       ],
       correct: 'A'   // ⚠️ SEMENTARA
     }
