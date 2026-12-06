@@ -33,7 +33,7 @@ BYS.quizData = {
     },
     {
       id: 'q3',
-      prompt: 'Dari penggalan lirik tadi, kalimat mana yang paling tidak sesuai ?',
+      prompt: 'Dari penggalan lirik dibawah ini, mana kalimat yang paling tidak sesuai?',
       audio: 'assets/audio/question-03.mp3',
       options: [
         { id: 'A', text: 'Masio isih kadang kelingan' },
