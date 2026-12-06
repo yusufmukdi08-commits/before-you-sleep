@@ -56,7 +56,7 @@ BYS.quizData = {
     {
       id: 'q5',
       prompt: 'Dari penggalan Lirik tadi kira kira bisa jawab ga Judul lagunya sayang ?',
-      audio: 'assets/audio/question-03.mp3',
+      audio: 'assets/audio/3r3r.mp3',
       options: [
         { id: 'A', text: 'Dumes' },
         { id: 'B', text: 'Sanes' },
