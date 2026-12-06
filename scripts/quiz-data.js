@@ -34,7 +34,7 @@ BYS.quizData = {
     {
       id: 'q3',
       prompt: 'Dari penggalan lirik dibawah ini, mana kalimat yang paling tidak sesuai?',
-      audio: 'assets/audio/question-03.mp3',
+      audio: 'assets/audio/question-02.mp3',
       options: [
         { id: 'A', text: 'Masio isih kadang kelingan' },
         { id: 'B', text: 'Udan tangise ati saiki wis rodo tenang' },
@@ -56,7 +56,7 @@ BYS.quizData = {
     {
       id: 'q5',
       prompt: 'Dari penggalan Lirik tadi kira kira bisa jawab ga Judul lagunya sayang ?',
-      audio: 'assets/audio/question-05.mp3',
+      audio: 'assets/audio/question-03.mp3',
       options: [
         { id: 'A', text: 'Dumes' },
         { id: 'B', text: 'Sanes' },
