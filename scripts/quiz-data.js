@@ -18,18 +18,18 @@ BYS.quizData = {
         { id: 'B', text: '[Placeholder lirik B]' },
         { id: 'C', text: '[Placeholder lirik C]' }
       ],
-      correct: 'A'   // ⚠️ SEMENTARA
+      correct: 'C'   // ⚠️ SEMENTARA
     },
     {
       id: 'q2',
-      prompt: 'Apa judul lagu Denny Caknan yang paling Jaya suka?',
+      prompt: 'Apa judul lagu Denny Caknan yang paling Joya suka?',
       options: [
-        { id: 'A', text: 'Nglangin' },
-        { id: 'B', text: 'Seteru' },
-        { id: 'C', text: 'Cundamani' },
+        { id: 'A', text: 'Satru' },
+        { id: 'B', text: 'Cundamani' },
+        { id: 'C', text: 'Los Dol' },
         { id: 'D', text: 'Wirang' }
       ],
-      correct: 'A'   // ⚠️ SEMENTARA
+      correct: 'B'   // ⚠️ SEMENTARA
     },
     {
       id: 'q3',
@@ -40,7 +40,7 @@ BYS.quizData = {
         { id: 'B', text: '[Placeholder lirik B]' },
         { id: 'C', text: '[Placeholder lirik C]' }
       ],
-      correct: 'A'   // ⚠️ SEMENTARA
+      correct: 'B'   // ⚠️ SEMENTARA
     },
     {
       id: 'q4',
@@ -51,7 +51,7 @@ BYS.quizData = {
         { id: 'C', text: 'Baju tentara Pemuda Pancasila' },
         { id: 'D', text: 'Baju tentara Majapahit' }
       ],
-      correct: 'A'   // ⚠️ SEMENTARA
+      correct: 'C'   // ⚠️ SEMENTARA
     },
     {
       id: 'q5',
