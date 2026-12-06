@@ -44,7 +44,7 @@ BYS.config = {
       question: 'Penasaran nggak?',
       yes: 'Penasaran!',
       no: 'Biasa aja...',
-      giant: 'PENASARAN KAAAAAAN!!'
+      giant: 'PENASARAAAAAN!!'
     },
     ready: {
       lines: [
