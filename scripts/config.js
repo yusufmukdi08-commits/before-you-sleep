@@ -28,8 +28,8 @@ BYS.config = {
   /* Scene 03 — durasi tiap frame (ms). Total default ≈ 17 detik. */
   intro: {
     frames: [
-      { id: 'f1', text: 'Kamu kan suka banget nih...',                                  duration: 1200 },
-      { id: 'f2', text: 'Denny Caknan!',                                                duration: 2000, photo: true },
+      { id: 'f1', text: 'Kamu kan suka banget nih...',                                  duration: 2000 },
+      { id: 'f2', text: 'Denny Caknan!',                                                duration: 3000, photo: true },
       { id: 'f3', text: 'Kalau kamu bener-bener tahu tentang Denny Caknan...',          duration: 2500 },
       { id: 'f4', text: 'Kamu harus bisa jawab pertanyaan-pertanyaan tentang lagu-lagunya!', duration: 2000 },
       { id: 'f5', text: 'Are you ready?',                                               duration: 1000, big: true }
