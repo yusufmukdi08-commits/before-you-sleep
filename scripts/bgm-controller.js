@@ -76,6 +76,7 @@ BYS.bgm = (function () {
         fadeIn();
       }
     }, true);
+      if (c.startOn !== 'quiz') { started = true; fadeIn(); }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { el.pause(); }
       else if (started && qEl().paused) { fadeIn(); }
