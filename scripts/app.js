@@ -189,6 +189,7 @@
         if (fill) fill.style.width = ((index + 1) / total) * 100 + '%';
       }));
 
+      if (BYS.bgm) BYS.bgm.questionEnter(!!q.audio);
       /* Audio */
       if (q.audio) {
         const p = el.querySelector('.player');
@@ -230,7 +231,7 @@
         }, cfg.timing.answerDelay);
       }));
     },
-    leave() { BYS.audio.stop(); }
+    leave() { BYS.audio.stop(); if (BYS.bgm) BYS.bgm.questionLeave(); }
   });
 
   /* ================= CALCULATING ================= */
