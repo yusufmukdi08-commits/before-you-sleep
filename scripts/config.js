@@ -79,7 +79,7 @@ BYS.config = {
       rewardSlot: 'Karena kamu jawab benar {score} dari {total} pertanyaan 💙',
       rewardSlotPerfect: 'Karena kamu jawab benar semua {total} pertanyaannya! 🎉',
       button: 'Buka hadiahnya!',
-      image: 'assets/Tikkk.jpg'
+      image: 'assets/images/Tikkk.jpg'
     },
     failed: {
       lines: [
