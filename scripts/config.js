@@ -82,7 +82,6 @@ BYS.config = {
       image: 'assets/Tikkk.jpg',
       downloadLabel: 'Simpan gambar'
     },
-    },
     failed: {
       lines: [
         'Yahhh, sayang sekali...',
