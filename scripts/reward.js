@@ -42,17 +42,13 @@ BYS.reward = (function () {
   BYS.scenes.register('success', {
     enter(el) {
       const c = BYS.config.copy.success;
-      const hasReward = !!BYS.config.copy.reward;
       el.innerHTML = `
         <div class="stack center">
           <div class="gift-wrap">${BYS.art.gift()}</div>
           <h1 class="headline bounce">${U().words(c.headline, 300)}</h1>
           <p class="support reveal d3">${c.support}</p>
           ${c.rewardSlot ? `<div class="reward-slot reveal d4">${slotText(c)}</div>` : ''}
-          ${hasReward && c.button ? `<button class="btn btn-primary btn-medium reveal d5" id="openReward">${c.button}</button>` : ''}
-          ${c.pdf && c.button
-            ? `<a class="btn btn-primary btn-medium reveal d5" href="${c.pdf}" target="_blank" rel="noopener">${c.button}</a>`
-            : (hasReward && c.button ? `<button class="btn btn-primary btn-medium reveal d5" id="openReward">${c.button}</button>` : '')}
+          ${c.button ? `<button class="btn btn-primary btn-medium reveal d5" id="openReward" type="button">${c.button}</button>` : ''}
         </div>`;
       confetti(el, 46);
       risingHearts(el, 10);
@@ -68,16 +64,25 @@ BYS.reward = (function () {
     }
   });
 
+  /* Halaman hadiah: menampilkan gambar dari config.copy.success.image */
   BYS.scenes.register('reward', {
     enter(el) {
+      const s = BYS.config.copy.success;
       const c = BYS.config.copy.reward || {};
+      const img = s.image;
       el.innerHTML = `
         <div class="stack center">
-          <div class="moon-wrap float">${BYS.art.moon()}</div>
           ${c.headline ? `<h1 class="headline bounce">${U().words(c.headline, 200)}</h1>` : ''}
-          ${c.support ? `<p class="support reveal d3">${c.support}</p>` : ''}
-          ${c.note ? `<div class="reward-card"><div class="reward-emoji">🎁</div><p class="reward-note">${c.note}</p></div>` : ''}
+          ${img
+            ? `<figure class="gift-photo"><img src="${img}" alt="Hadiah untuk kamu"></figure>
+               <a class="btn btn-soft reveal d3" href="${img}" download>${s.downloadLabel || 'Simpan gambar'}</a>`
+            : `<div class="reward-card"><div class="reward-emoji">🎁</div><p class="reward-note">${c.note || ''}</p></div>`}
         </div>`;
+      const photo = el.querySelector('.gift-photo img');
+      if (photo) photo.addEventListener('error', () => {
+        el.querySelector('.gift-photo').outerHTML = '<div class="reward-card"><div class="reward-emoji">🎁</div><p class="reward-note">Gambar hadiah belum ada.</p></div>';
+      });
+      confetti(el, 30);
       risingHearts(el, 8);
     }
   });
