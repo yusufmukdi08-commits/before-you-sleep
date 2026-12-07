@@ -14,18 +14,18 @@ BYS.reward = (function () {
       const dur = 3 + Math.random() * 2.5;
       const size = 7 + Math.random() * 8;
       const round = Math.random() > 0.5 ? '50%' : '3px';
-      out += `<i class="confetti" style="left:${left}%;background:${c};width:${size}px;height:${size * 1.4}px;border-radius:${round};animation-delay:${delay}s;animation-duration:${dur}s"></i>`;
+      out += <i class="confetti" style="left:${left}%;background:${c};width:${size}px;height:${size * 1.4}px;border-radius:${round};animation-delay:${delay}s;animation-duration:${dur}s"></i>;
     }
-    host.insertAdjacentHTML('beforeend', `<div class="confetti-layer" aria-hidden="true">${out}</div>`);
+    host.insertAdjacentHTML('beforeend', <div class="confetti-layer" aria-hidden="true">${out}</div>);
   }
 
   function risingHearts(host, count) {
     if (U().reducedMotion()) return;
     let out = '';
     for (let i = 0; i < count; i++) {
-      out += `<span class="rise-heart" style="left:${6 + Math.random() * 88}%;animation-delay:${Math.random() * 4}s;width:${14 + Math.random() * 16}px">${BYS.art.heart(i % 2 ? '#FF9DB5' : '#FFC2D1')}</span>`;
+      out += <span class="rise-heart" style="left:${6 + Math.random() * 88}%;animation-delay:${Math.random() * 4}s;width:${14 + Math.random() * 16}px">${BYS.art.heart(i % 2 ? '#FF9DB5' : '#FFC2D1')}</span>;
     }
-    host.insertAdjacentHTML('beforeend', `<div class="hearts-layer" aria-hidden="true">${out}</div>`);
+    host.insertAdjacentHTML('beforeend', <div class="hearts-layer" aria-hidden="true">${out}</div>);
   }
 
   function fill(tpl, vars) {
@@ -42,14 +42,17 @@ BYS.reward = (function () {
   BYS.scenes.register('success', {
     enter(el) {
       const c = BYS.config.copy.success;
-      el.innerHTML = `
+      const hasReward = !!BYS.config.copy.reward;
+      el.innerHTML = 
         <div class="stack center">
           <div class="gift-wrap">${BYS.art.gift()}</div>
           <h1 class="headline bounce">${U().words(c.headline, 300)}</h1>
           <p class="support reveal d3">${c.support}</p>
-          ${c.rewardSlot ? `<div class="reward-slot reveal d4">${slotText(c)}</div>` : ''}
-          ${c.button ? `<button class="btn btn-primary btn-medium reveal d5" id="openReward" type="button">${c.button}</button>` : ''}
-        </div>`;
+          ${c.rewardSlot ? <div class="reward-slot reveal d4">${slotText(c)}</div> : ''}
+          ${c.pdf && c.button
+            ? <a class="btn btn-primary btn-medium reveal d5" href="${c.pdf}" target="_blank" rel="noopener">${c.button}</a>
+            : (hasReward && c.button ? <button class="btn btn-primary btn-medium reveal d5" id="openReward">${c.button}</button> : '')}
+        </div>;
       confetti(el, 46);
       risingHearts(el, 10);
       BYS.scenes.after(() => el.querySelector('.gift-wrap').classList.add('open'), 700);
@@ -64,25 +67,16 @@ BYS.reward = (function () {
     }
   });
 
-  /* Halaman hadiah: menampilkan gambar dari config.copy.success.image */
   BYS.scenes.register('reward', {
     enter(el) {
-      const s = BYS.config.copy.success;
       const c = BYS.config.copy.reward || {};
-      const img = s.image;
-      el.innerHTML = `
+      el.innerHTML = 
         <div class="stack center">
-          ${c.headline ? `<h1 class="headline bounce">${U().words(c.headline, 200)}</h1>` : ''}
-          ${img
-            ? `<figure class="gift-photo"><img src="${img}" alt="Hadiah untuk kamu"></figure>
-               <a class="btn btn-soft reveal d3" href="${img}" download>${s.downloadLabel || 'Simpan gambar'}</a>`
-            : `<div class="reward-card"><div class="reward-emoji">🎁</div><p class="reward-note">${c.note || ''}</p></div>`}
-        </div>`;
-      const photo = el.querySelector('.gift-photo img');
-      if (photo) photo.addEventListener('error', () => {
-        el.querySelector('.gift-photo').outerHTML = '<div class="reward-card"><div class="reward-emoji">🎁</div><p class="reward-note">Gambar hadiah belum ada.</p></div>';
-      });
-      confetti(el, 30);
+          <div class="moon-wrap float">${BYS.art.moon()}</div>
+          ${c.headline ? <h1 class="headline bounce">${U().words(c.headline, 200)}</h1> : ''}
+          ${c.support ? <p class="support reveal d3">${c.support}</p> : ''}
+          ${c.note ? <div class="reward-card"><div class="reward-emoji">🎁</div><p class="reward-note">${c.note}</p></div> : ''}
+        </div>;
       risingHearts(el, 8);
     }
   });
