@@ -12,7 +12,14 @@ BYS.config = {
   assets: {
     dennyPhoto: 'assets/images/denny-placeholder.jpeg',   
   },
-
+  bgm: {
+    src: 'assets/audio/bgm.mp3',
+    volume: 0.35,
+    fadeOutMs: 700,
+    fadeInMs: 1500,
+    resumeDelayMs: 400,
+    questionGraceMs: 2500
+  },
   /* Timing (ms). */
   timing: {
     sceneFade: 450,
