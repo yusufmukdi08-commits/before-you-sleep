@@ -84,9 +84,9 @@ BYS.config = {
     failed: {
       lines: [
         'Yahhh, sayang sekali...',
-        'Kamu gagal mendapatkan hadiah dari aku.',
-        'Harus banyak-banyak belajar lagi ya tentang lagu-lagunya Denny Caknan.',
-        'Bye-bye, selamat bobok sayang!'
+        'Kamu gagal sayang, karena jawabanya banyak yang salah.',
+        'Harus banyak-banyak denger lagi nih lagu-lagunya Denny Caknan.',
+        'Dadaaah, selamat bekerja sayaang!'
       ],
       lineDelay: 1700
     }
