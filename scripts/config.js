@@ -65,12 +65,13 @@ BYS.config = {
       text: 'Lagi ngitung hasil kamu',
       sub: 'deg-degan nggak nih?'
     },
-     success: {
+      success: {
       headline: 'Yeayyy! Kamu berhasil!',
       support: 'Selamat, kamu berhasil mendapatkan hadiah dari aku!',
       rewardSlot: 'Karena kamu jawab benar {score} dari {total} pertanyaan 💙',
       rewardSlotPerfect: 'Karena kamu jawab benar semua {total} pertanyaannya! 🎉',
-      button: 'Buka hadiahnya!'
+      button: 'Buka hadiahnya!',
+      pdf: 'assets/hadiah.pdf'
     },
     failed: {
       lines: [
