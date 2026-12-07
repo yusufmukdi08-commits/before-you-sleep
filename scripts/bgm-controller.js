@@ -61,17 +61,21 @@ BYS.bgm = (function () {
     q.addEventListener('pause', () => { scheduleResume(pending ? cfg().questionGraceMs : cfg().resumeDelayMs); });
     q.addEventListener('error', () => { clearPending(); scheduleResume(0); });
 
-    document.addEventListener('pointerdown', () => {
-      if (needGesture) { fadeIn(); return; }
+        /* Tap pertama = izin browser untuk audio. Kalau ada tap lain saat musik sempat diblokir, coba lagi. */
+    document.addEventListener('click', () => { if (needGesture) fadeIn(); }, true);
+    document.addEventListener('click', function first() {
+      document.removeEventListener('click', first, true);
+      if (missing) return;
+      if (cfg().startOn === 'quiz') {
+        if (started) return;
+        el.muted = true;
+        const p = el.play();
+        if (p && p.then) p.then(() => { el.pause(); el.muted = false; }).catch(() => { el.muted = false; });
+      } else {
+        started = true;
+        fadeIn();
+      }
     }, true);
-    document.addEventListener('pointerdown', function unlock() {
-      document.removeEventListener('pointerdown', unlock, true);
-      if (started || missing) return;
-      el.muted = true;
-      const p = el.play();
-      if (p && p.then) p.then(() => { el.pause(); el.muted = false; }).catch(() => { el.muted = false; });
-    }, true);
-
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { el.pause(); }
       else if (started && qEl().paused) { fadeIn(); }
