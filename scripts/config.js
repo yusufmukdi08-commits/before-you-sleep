@@ -14,6 +14,7 @@ BYS.config = {
   },
   bgm: {
     src: 'assets/audio/bgm.mp3',
+      startOn: 'firstTap',
     volume: 0.35,
     fadeOutMs: 700,
     fadeInMs: 1500,
