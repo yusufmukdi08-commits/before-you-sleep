@@ -2,7 +2,7 @@ window.BYS = window.BYS || {};
 
 BYS.bgm = (function () {
   const cfg = () => Object.assign(
-    { src: '', volume: 0.35, fadeOutMs: 700, fadeInMs: 1500, resumeDelayMs: 400, questionGraceMs: 2500 },
+        { src: '', startOn: 'firstTap', volume: 0.35,, fadeOutMs: 700, fadeInMs: 1500, resumeDelayMs: 400, questionGraceMs: 2500 },
     (BYS.config && BYS.config.bgm) || {}
   );
 
