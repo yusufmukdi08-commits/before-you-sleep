@@ -49,7 +49,9 @@ BYS.reward = (function () {
           <h1 class="headline bounce">${U().words(c.headline, 300)}</h1>
           <p class="support reveal d3">${c.support}</p>
           ${c.rewardSlot ? `<div class="reward-slot reveal d4">${slotText(c)}</div>` : ''}
-          ${hasReward && c.button ? `<button class="btn btn-primary btn-medium reveal d5" id="openReward">${c.button}</button>` : ''}
+          ${c.pdf && c.button
+            ? `<a class="btn btn-primary btn-medium reveal d5" href="${c.pdf}" target="_blank" rel="noopener">${c.button}</a>`
+            : (hasReward && c.button ? `<button class="btn btn-primary btn-medium reveal d5" id="openReward">${c.button}</button>` : '')}
         </div>`;
       confetti(el, 46);
       risingHearts(el, 10);
