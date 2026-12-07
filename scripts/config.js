@@ -46,8 +46,8 @@ BYS.config = {
 
   copy: {
     welcome: {
-      headline: 'Halo, Selamat Pagi Joyaaa Sayaang!',
-      support: 'Sebelum bobo, aku punya sesuatu nih buat kamu.',
+      headline: 'Halo, Selamat Hari Senin Joyaaa Sayaang!',
+      support: 'Sebelum memulai hari ini, aku punya sesuatu nih buat kamu.',
       question: 'Penasaran nggak?',
       yes: 'Penasaran!',
       no: 'Biasa aja...',
@@ -55,8 +55,8 @@ BYS.config = {
     },
     ready: {
       lines: [
-        'Jadi, sebelum kamu tidur, aku punya hadiah lagi nih buat kamu.',
-        'Tapi kamu harus bisa jawab dengan benar.',
+        'Jadi, ku punya hadiah lagi nih buat kamu, biar kamu semangat kerjanyaaa',
+        'Tapi kamu harus bisa jawab yaaang sayaaaaang.',
         'Sudah siap?'
       ],
       button: 'SIAP!'
